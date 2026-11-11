@@ -1,0 +1,13 @@
+/* 3D balloon canvas: fills its parent (.hero__canvas) */
+.balloons{
+  width:100%!important;
+  height:100%!important;
+  display:block;
+  touch-action:pan-y;            /* keep page scrolling on touch screens */
+  animation:balloons-in 1.4s ease-out both;
+}
+.balloons canvas{outline:none}
+@keyframes balloons-in{
+  from{opacity:0;transform:translateY(40px) scale(.94)}
+  to{opacity:1;transform:none}
+}

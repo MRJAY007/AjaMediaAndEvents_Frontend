@@ -1,0 +1,66 @@
+.tm{overflow:hidden;background:linear-gradient(var(--beige),#F1E5D2)}
+.tm__eyebrow{text-align:center;font-size:.78rem;letter-spacing:.25em;text-transform:uppercase;color:var(--tan);margin-bottom:.8rem}
+.tm .section__title em{color:var(--gold);font-style:italic}
+
+.tm__toggle{
+  display:flex;align-items:center;gap:.5rem;margin:1.8rem auto 0;padding:.6rem 1.3rem;
+  border:1px solid var(--brown);border-radius:999px;background:transparent;color:var(--brown);font-size:.85rem;
+  transition:background .3s,color .3s;
+}
+.tm__toggle:hover{background:var(--brown);color:var(--cream)}
+
+/* Sliding row with soft faded edges */
+.tm__viewport{
+  margin:3rem -4vw 0;padding:1.5rem 0 1rem;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+}
+.tm__track{display:flex;gap:1.5rem;width:max-content;padding-left:1.5rem;animation:tm-slide 45s linear infinite}
+.tm__track.is-stopped{animation-play-state:paused}
+@media(hover:hover){.tm__track:hover{animation-play-state:paused}}
+@keyframes tm-slide{to{transform:translateX(calc(-50% - .75rem))}}
+
+/* Card */
+.tm-card{position:relative;flex:0 0 270px;padding-top:14px}
+.tm-card__tab{position:absolute;top:0;left:0;width:34px;height:6px;border-radius:6px 6px 0 0;background:var(--tint)}
+.tm-card__media{
+  position:relative;height:420px;overflow:hidden;border-radius:22px;
+  background:linear-gradient(160deg,var(--tint),var(--brown));
+  border:1px solid rgba(255,255,255,.25);
+  box-shadow:0 12px 30px rgba(74,52,38,.2);
+  transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s;
+}
+.tm-card:hover .tm-card__media{transform:translateY(-8px) rotate(-.6deg);box-shadow:0 26px 44px rgba(74,52,38,.3)}
+.tm-card__media img,.tm-card__media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tm-card__media::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent 40%,rgba(35,22,14,.9))}
+.is-on .tm-card__media::after{display:none}
+
+/* Play button with soft pulse ring */
+.tm-card__btn{
+  position:absolute;top:14px;right:14px;z-index:3;width:46px;height:46px;border-radius:50%;border:0;
+  display:grid;place-items:center;background:var(--cream);color:var(--brown);transition:transform .3s,background .3s;
+}
+.tm-card__btn--play::before{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid var(--gold);animation:tm-pulse 2.2s ease-out infinite}
+@keyframes tm-pulse{from{transform:scale(1);opacity:.9}to{transform:scale(1.7);opacity:0}}
+.tm-card__btn:hover{transform:scale(1.12);background:var(--gold)}
+
+/* Text over the photo */
+.tm-card__info{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:1.3rem;color:var(--cream)}
+.tm-card__stars{display:flex;gap:2px;color:var(--gold);margin-bottom:.5rem}
+.tm-card__info h3{font:600 1.5rem/1.1 var(--font-head)}
+.tm-card__info span{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--beige)}
+.tm-card__info p{margin-top:.7rem;font:italic 500 1.05rem/1.4 var(--font-head);max-height:0;opacity:0;overflow:hidden;transition:max-height .5s,opacity .5s}
+@media(hover:hover){.tm-card:hover .tm-card__info p{max-height:130px;opacity:1}}
+@media(hover:none){.tm-card__info p{max-height:130px;opacity:1}}
+
+/* Demo state when no video file is set */
+.tm-card__full{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:center;gap:1rem;padding:2rem;color:var(--cream);background:rgba(74,52,38,.88)}
+.tm-card__full p{font:italic 500 1.35rem/1.45 var(--font-head)}
+
+@media(max-width:600px){
+  .tm-card{flex-basis:230px}
+  .tm-card__media{height:370px}
+  .tm__track{animation-duration:36s}
+}
+/* Reduced motion: let people scroll the row by hand instead */
+@media(prefers-reduced-motion:reduce){.tm__viewport{overflow-x:auto}}

@@ -1,0 +1,20 @@
+/* Page-level styles for the homepage */
+.home{overflow-x:hidden}
+
+/* Branded text selection and scrollbar */
+::selection{background:var(--gold);color:var(--brown)}
+html{scrollbar-width:thin;scrollbar-color:var(--tan) var(--cream)}
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:var(--cream)}
+::-webkit-scrollbar-thumb{background:var(--tan);border-radius:6px;border:2px solid var(--cream)}
+
+/* Shared section rhythm, used by the sections built next */
+.home section{position:relative}
+.section{padding:clamp(4rem,9vw,8rem) 4vw}
+.section__title{font:600 clamp(2rem,4vw,3.4rem)/1.1 var(--font-head);text-align:center}
+.section__sub{max-width:60ch;margin:1rem auto 0;text-align:center;line-height:1.7;color:rgba(74,52,38,.8)}
+.section--beige{background:var(--beige)}
+
+@media(max-width:600px){
+  .section{padding-left:6vw;padding-right:6vw}
+}
