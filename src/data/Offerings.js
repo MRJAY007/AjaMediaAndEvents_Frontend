@@ -9,4 +9,6 @@ export const offerings = [
   { id: 'style',      icon: Search,      title: 'Find by Style',      text: 'Share a photo and we match decor that fits your vibe.' },
   { id: 'upcoming',   icon: CalendarDays,title: 'Upcoming Events',    text: 'See what we have planned and what is coming up next.' },
   { id: 'tips',       icon: Lightbulb,   title: 'Tips',               text: 'Free guides, fresh ideas and handy planning advice.' },
+  
+  { id: 'tips ' ,       icon: Lightbulb,   title: 'Tips By AJA',               text: 'Budget guides, Creative ideas and best planning advice.' },
 ]

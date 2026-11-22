@@ -1,0 +1,133 @@
+/* Gallery page. Uses the colour and font variables from index.css. */
+.gallery-page { background: var(--cream); overflow-x: clip; }
+.gallery-page section { scroll-margin-top: var(--nav-h); }
+body:has(.lightbox[open]) { overflow: hidden; }
+
+/* ---------- Buttons ---------- */
+.gallery-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-height: 48px; padding: .85rem 1.8rem; border-radius: 999px; border: 1px solid var(--brown);
+  font: 500 .95rem var(--font-body); text-decoration: none; cursor: pointer;
+  transition: transform .3s, background .3s, color .3s, border-color .3s;
+}
+.gallery-btn:hover { transform: translateY(-3px); }
+.gallery-btn:focus-visible, .gallery-chip:focus-visible, .gal-tile:focus-visible, .lightbox__btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.gallery-btn--solid { background: var(--brown); color: var(--cream); box-shadow: 0 10px 24px rgba(74,52,38,.25); }
+.gallery-btn--solid:hover { background: var(--gold); border-color: var(--gold); color: var(--brown); }
+.gallery-btn--gold { background: var(--gold); border-color: var(--gold); color: var(--brown); }
+.gallery-btn--gold:hover { background: #e3c460; border-color: #e3c460; }
+.gallery-btn--light { background: transparent; border-color: rgba(250,243,232,.7); color: var(--cream); }
+.gallery-btn--light:hover { background: var(--cream); color: var(--brown); }
+
+/* ---------- Hero ---------- */
+.gallery-hero {
+  margin-top: var(--nav-h); padding: 4.5rem 6vw 3rem; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 1.3rem;
+  background: radial-gradient(circle at 50% 0%, rgba(212,175,55,.22), transparent 55%), var(--cream);
+}
+.gallery-hero > * { margin: 0; animation: gallery-rise .8s cubic-bezier(.2,.7,.2,1) both; }
+.gallery-hero > :nth-child(2) { animation-delay: .1s; }
+.gallery-hero > :nth-child(3) { animation-delay: .2s; }
+.gallery-hero > :nth-child(4) { animation-delay: .3s; }
+@keyframes gallery-rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+.gallery-tag { display: flex; align-items: center; gap: .8rem; font-size: .8rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--tan); }
+.gallery-tag::before, .gallery-tag::after { content: ''; width: 32px; height: 1px; background: var(--gold); }
+.gallery-hero h1 { max-width: 16ch; font: 700 clamp(2.4rem, 5.2vw, 4.4rem)/1.08 var(--font-head); letter-spacing: -.01em; }
+.gallery-hero h1 em, .gallery-cta h2 em { color: var(--gold); font-style: italic; }
+.gallery-hero__text { max-width: 54ch; line-height: 1.8; color: rgba(74,52,38,.86); }
+
+/* ---------- Filters and grid ---------- */
+.gallery { padding: 2rem 6vw 5.5rem; }
+.gallery__filters { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; }
+.gallery-chip {
+  min-height: 44px; padding: 0 1.3rem; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--tan); background: transparent; color: var(--brown); font: 500 .9rem var(--font-body);
+  transition: background .25s, color .25s, border-color .25s, transform .25s;
+}
+.gallery-chip:hover { border-color: var(--brown); transform: translateY(-2px); }
+.gallery-chip[aria-pressed='true'] { background: var(--brown); border-color: var(--brown); color: var(--cream); }
+.gallery__count { margin: 1.2rem 0 0; text-align: center; font-size: .88rem; color: var(--tan); }
+
+.gallery__grid {
+  max-width: 1250px; margin: 1.6rem auto 0; padding: 0; list-style: none;
+  display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 280px; grid-auto-flow: dense; gap: 1.3rem;
+}
+.gal-item { animation: gallery-fade .6s cubic-bezier(.2,.7,.2,1) backwards; animation-delay: calc(min(var(--i), 12) * 50ms); }
+@keyframes gallery-fade { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+.gal-item--tall { grid-row: span 2; }
+.gal-item--wide { grid-column: span 2; }
+
+/* Each photo sits in a framed print with a caption */
+.gal-tile {
+  width: 100%; height: 100%; display: flex; flex-direction: column; padding: 10px 10px 0; cursor: pointer;
+  font: inherit; color: var(--brown); text-align: center;
+  background: #fffbf3; border: 1px solid rgba(200,168,136,.6); border-radius: 6px; box-shadow: 0 10px 26px rgba(74,52,38,.12);
+  transition: transform .4s cubic-bezier(.2,.7,.2,1), box-shadow .4s;
+}
+.gal-tile__photo {
+  position: relative; flex: 1; min-height: 0; overflow: hidden; display: grid; place-items: center;
+  background: linear-gradient(160deg, var(--tan), var(--brown)); color: rgba(250,243,232,.55); /* shows until the photo is added */
+}
+.gal-tile__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+.gal-tile__cap { padding: .75rem .3rem; font: 700 .98rem/1.2 var(--font-head); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (hover: hover) {
+  .gal-tile:hover { transform: translateY(-6px); box-shadow: 0 22px 40px rgba(74,52,38,.24); }
+  .gal-tile:hover img { transform: scale(1.07); }
+}
+
+/* ---------- Photo viewer ---------- */
+.lightbox { width: min(1000px, 94vw); max-height: 94vh; padding: 0; border: 0; background: transparent; color: var(--cream); overflow: visible; }
+.lightbox::backdrop { background: rgba(30,20,12,.9); }
+.lightbox__figure { margin: 0; display: grid; gap: 1rem; }
+.lightbox__stage { position: relative; }
+.lightbox__photo {
+  position: relative; aspect-ratio: 3 / 2; max-height: 76vh; width: 100%; overflow: hidden; border-radius: 10px;
+  display: grid; place-items: center; background: linear-gradient(160deg, var(--tan), var(--brown)); color: rgba(250,243,232,.55);
+}
+.lightbox__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: rgba(0,0,0,.25); }
+.lightbox__btn {
+  position: absolute; width: 48px; height: 48px; border-radius: 50%; border: 0; cursor: pointer;
+  display: grid; place-items: center; background: rgba(250,243,232,.92); color: var(--brown);
+  transition: background .25s, transform .25s;
+}
+.lightbox__btn:hover { background: var(--gold); }
+.lightbox__btn--close { top: .8rem; right: .8rem; }
+.lightbox__btn--prev { left: .8rem; top: 50%; transform: translateY(-50%); }
+.lightbox__btn--next { right: .8rem; top: 50%; transform: translateY(-50%); }
+.lightbox figcaption { display: flex; flex-direction: column; align-items: center; gap: .2rem; text-align: center; }
+.lightbox figcaption strong { font: 700 1.2rem var(--font-head); }
+.lightbox figcaption span { font-size: .85rem; color: var(--tan); }
+
+/* ---------- Enquiry CTA ---------- */
+.gallery-cta { padding: 1rem 6vw 6rem; }
+.gallery-cta__panel {
+  max-width: 980px; margin: 0 auto; padding: 4.5rem 2rem; text-align: center; color: var(--cream);
+  border-radius: 32px; border: 1px solid rgba(212,175,55,.4);
+  background: radial-gradient(circle at 85% 0%, rgba(212,175,55,.3), transparent 50%), linear-gradient(145deg, #5d4332, var(--brown));
+  box-shadow: 0 30px 60px rgba(74,52,38,.3);
+}
+.gallery-cta h2 { margin: 0 auto; max-width: 18ch; font: 700 clamp(1.9rem, 4.2vw, 3.1rem)/1.15 var(--font-head); }
+.gallery-cta p { margin: 1.1rem auto 0; max-width: 46ch; line-height: 1.7; color: rgba(250,243,232,.88); }
+.gallery-cta__actions { margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1000px) {
+  .gallery__grid { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 250px; }
+}
+@media (max-width: 700px) {
+  .gallery__grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 210px; gap: .8rem; }
+  .gallery { padding: 1.5rem 4vw 4rem; }
+  .gal-tile__cap { font-size: .85rem; }
+  .lightbox__btn { width: 44px; height: 44px; }
+}
+@media (max-width: 600px) {
+  .gallery-hero { padding: 3rem 5vw 2rem; }
+  .gallery-hero .gallery-btn, .gallery-cta__actions .gallery-btn { width: 100%; }
+  .gallery-cta__panel { padding: 3.2rem 1.4rem; border-radius: 24px; }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .gallery-hero > *, .gal-item { animation: none !important; }
+  .gallery-btn, .gallery-chip, .gal-tile, .gal-tile img, .lightbox__btn { transition: none !important; }
+}

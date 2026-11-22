@@ -1,14 +1,21 @@
 import { useState, useEffect } from 'react'
+import { Link } from 'react-router-dom'
 import { Camera, Globe, Menu, X } from 'lucide-react'
 import './Navbar.css'
 
 const links = [
-  ['Decorations', '#occasions'], ['Venues', '#occasions'], ['Food Menus', '#offerings'],
-  ['Event Support', '#offerings'], ['About Us', '#enquiry'],
-]
+  ['Home', '/home'],
+  ['Decorations', '/decorations'],
+  ['Food Menus', '/food-menus'],
+  ['Gallery', '/gallery'],
+  ['About Us', '/aboutus'],
+  ['Contact Us', '/contactus'],
+  ['Admin', '/admin']
+];
 const socials = [[Camera, 'Instagram', '#'], [Globe, 'Facebook', '#'], [Camera, 'YouTube', '#']]
 
-export default function Navbar() {
+// alwaysSolid: keeps the navbar background on pages whose top section is a dark photo
+export default function Navbar({ alwaysSolid = false }) {
   const [open, setOpen] = useState(false)
   const [solid, setSolid] = useState(false)
 
@@ -19,12 +26,12 @@ export default function Navbar() {
   }, [])
 
   return (
-    <header className={`nav ${solid ? 'nav--solid' : ''}`}>
-      <a href="#top" className="nav__logo" aria-label="AJA Media & Events Managers">
+    <header className={`nav ${solid || alwaysSolid ? 'nav--solid' : ''}`}>
+      <Link to="/#top" className="nav__logo" aria-label="AJA Media & Events Managers">
         AJA<small>Media &amp; Events</small>
-      </a>
+      </Link>
       <nav className={`nav__links ${open ? 'is-open' : ''}`} aria-label="Main">
-        {links.map(([t, h]) => <a key={t} href={h} onClick={() => setOpen(false)}>{t}</a>)}
+        {links.map(([t, h]) => <Link key={t} to={h} onClick={() => setOpen(false)}>{t}</Link>)}
       </nav>
       <div className="nav__social">
         {socials.map(([Icon, label, href]) => (

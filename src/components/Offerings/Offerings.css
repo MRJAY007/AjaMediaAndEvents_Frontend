@@ -2,62 +2,109 @@
 .offerings__eyebrow{text-align:center;font-size:.78rem;letter-spacing:.25em;text-transform:uppercase;color:var(--tan);margin-bottom:.8rem}
 .offerings .section__title em{color:var(--gold);font-style:italic}
 
-.offerings__grid{max-width:1200px;margin:3.5rem auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:1.3rem}
+/* Updated Grid: Wider columns to force elongated cards */
+.offerings__grid{
+  max-width:1200px;
+  margin:3.5rem auto 0;
+  display:grid;
+  /* This makes the cards at least 380px wide. On a 1200px container, this makes 3 columns. */
+  grid-template-columns:repeat(auto-fit, minmax(380px, 1fr)); 
+  gap:1.3rem;
+}
 
-/* Card */
+/* Card - Now Horizontal */
 .off-card{
   --mx:50%;--my:50%;
-  position:relative;overflow:hidden;display:flex;flex-direction:column;gap:.6rem;
-  padding:1.8rem 1.5rem 1.5rem;min-height:250px;border-radius:20px;color:var(--brown);text-decoration:none;
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  flex-direction:row; /* Changed to row for horizontal layout */
+  align-items:center; /* Center items vertically */
+  gap:1.2rem; /* Space between icon and text */
+  padding:1.5rem 1.8rem; /* Adjusted padding */
+  /* min-height removed so it stretches based on content */
+  border-radius:20px;
+  color:var(--brown);
+  text-decoration:none;
   background:linear-gradient(160deg,#FFFBF4,#F5EAD8);
   border:1px solid var(--beige);
-  opacity:0;transform:translateY(34px);
+  opacity:0;
+  transform:translateY(34px);
   transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1),box-shadow .4s,border-color .4s,color .4s;
   transition-delay:calc(var(--i)*80ms),calc(var(--i)*80ms),0s,0s,0s;
 }
 .offerings__grid.is-visible .off-card{opacity:1;transform:none}
-.off-card::before{                      /* cursor spotlight */
+
+/* Cursor spotlight */
+.off-card::before{
   content:'';position:absolute;inset:0;opacity:0;transition:opacity .4s;pointer-events:none;
   background:radial-gradient(260px circle at var(--mx) var(--my),rgba(201,162,75,.28),transparent 70%);
 }
-.off-card::after{                       /* gold line that grows along the bottom */
+
+/* Gold line that grows along the bottom */
+.off-card::after{
   content:'';position:absolute;left:0;bottom:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--tan));
   transition:width .5s cubic-bezier(.2,.7,.2,1);
 }
 
-.off-card__num{position:absolute;top:1.1rem;right:1.3rem;font:600 1.1rem var(--font-head);color:var(--beige);transition:color .4s}
+/* Hiding the number and explore text based on your request */
+.off-card__num, .off-card__more { display: none; }
+
+/* Icon styling */
 .off-card__icon{
-  width:56px;height:56px;border-radius:50%;display:grid;place-items:center;margin-bottom:.6rem;
+  flex-shrink: 0; /* Prevents icon from squishing */
+  width:56px;height:56px;border-radius:50%;display:grid;place-items:center;
   color:var(--brown);background:var(--beige);transition:background .4s,color .4s,transform .5s cubic-bezier(.2,.7,.2,1);
 }
-.off-card h3{font:600 1.5rem/1.1 var(--font-head)}
-.off-card p{font-size:.9rem;line-height:1.6;color:rgba(74,52,38,.8);transition:color .4s}
-.off-card__more{
-  margin-top:auto;padding-top:.8rem;display:inline-flex;align-items:center;gap:.4rem;
-  font-size:.82rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--tan);
+
+/* Text Wrapper (Assuming your HTML wraps h3 and p in a div, if not, apply this to the h3/p) */
+.off-card__content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  flex: 1; /* Pushes any potential arrow to the right */
 }
-.off-card__more svg{transition:transform .35s}
+
+.off-card h3{font:600 1.25rem/1.2 var(--font-head); margin: 0;}
+.off-card p{font-size:.9rem;line-height:1.5;color:rgba(74,52,38,.8);transition:color .4s; margin: 0;}
+
+/* Adding a visual arrow on the far right to replace the "EXPLORE" text */
+.off-card .horizontal-arrow {
+  opacity: 0.4;
+  transition: opacity .4s, transform .4s, color .4s;
+  color: var(--tan);
+}
+.off-card .horizontal-arrow svg {
+  width: 20px; height: 20px;
+}
 
 /* Hover (mouse only): card turns dark brown, icon turns gold */
 @media(hover:hover){
   .offerings__grid.is-visible .off-card:hover{
-    transform:translateY(-8px);box-shadow:0 22px 40px rgba(74,52,38,.22);
+    transform:translateY(-6px);box-shadow:0 22px 40px rgba(74,52,38,.22);
     background:linear-gradient(160deg,#5B4030,var(--brown));border-color:var(--brown);color:var(--cream);
     transition-delay:0s;
   }
   .off-card:hover::before{opacity:1}
   .off-card:hover::after{width:100%}
   .off-card:hover p{color:var(--beige)}
-  .off-card:hover .off-card__icon{background:var(--gold);color:var(--brown);transform:rotate(-8deg) scale(1.08)}
-  .off-card:hover .off-card__num{color:rgba(250,243,232,.35)}
-  .off-card:hover .off-card__more{color:var(--gold)}
-  .off-card:hover .off-card__more svg{transform:translateX(5px)}
+  .off-card:hover .off-card__icon{
+    background:var(--gold);color:var(--brown);
+    transform:scale(1.1); /* Removed the -8deg rotation as it looks weird horizontally */
+  }
+  .off-card:hover .horizontal-arrow {
+    opacity: 1;
+    transform: translateX(5px);
+    color: var(--gold);
+  }
 }
 
-/* Tablet */
-@media(max-width:1000px){.offerings__grid{grid-template-columns:repeat(2,1fr)}}
-/* Mobile */
-@media(max-width:560px){
+/* Responsive */
+@media(max-width:900px){
+  .offerings__grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px){
   .offerings__grid{grid-template-columns:1fr;gap:1rem}
-  .off-card{min-height:0}
+  .off-card{padding: 1.2rem 1.5rem;}
+  .off-card p { display: none; } /* Optional: hides description on small screens to keep it compact */
 }

@@ -43,16 +43,57 @@ export default function Enquiry() {
     'aria-invalid': errors[n] ? true : undefined, 'aria-describedby': errors[n] ? `${n}-err` : undefined,
   })
 
-  const onSubmit = e => {
-    e.preventDefault()
-    const found = Object.fromEntries(Object.keys(rules).map(n => [n, rules[n](values[n])]))
-    setErrors(found)
-    const first = Object.keys(found).find(n => found[n])
-    if (first) return form.current.elements[first].focus()
-    setStatus('sending')
-    // DEMO ONLY: no backend yet, so we simulate a short send
-    setTimeout(() => setStatus('done'), 900)
+ 
+const onSubmit = async (e) => {
+  e.preventDefault()
+
+  const found = Object.fromEntries(
+    Object.keys(rules).map(n => [n, rules[n](values[n])])
+  )
+
+  setErrors(found)
+
+  const first = Object.keys(found).find(n => found[n])
+
+  if (first) {
+    form.current.elements[first].focus()
+    return
   }
+
+  setStatus('sending')
+
+  try {
+    const response = await fetch('http://localhost:8080/api/enquiries', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        name: values.name.trim(),
+        phone: values.phone.trim(),
+        occasion: values.occasion,
+        guests: Number(values.guests),
+        date: values.date,
+        location: values.location.trim()
+      })
+    })
+
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => null)
+
+      throw new Error(
+        errorData?.message || 'Unable to submit your enquiry. Please try again.'
+      )
+    }
+
+    setStatus('done')
+
+  } catch (error) {
+    console.error('Enquiry submission error:', error)
+    setStatus('failed')
+  }
+}
+
 
   const reset = () => { setValues(empty); setErrors({}); setStatus('idle') }
   const summary = `Hi AJA, I am ${values.name}. I am planning a ${values.occasion} for ${values.guests} guests on ${values.date} in ${values.location}. My number is ${values.phone}.`
@@ -91,9 +132,11 @@ export default function Enquiry() {
                 <MessageCircle size={18} /> Send these details on WhatsApp
               </a>
               <button className="enq__link" onClick={reset}>Plan another event</button>
-              <small>Demo only: nothing was actually sent.</small>
+         
             </div>
           ) : (
+
+            
             <form ref={form} onSubmit={onSubmit} noValidate>
               <h3>Get a quote for your party</h3>
               <div className="enq__grid">
@@ -110,6 +153,11 @@ export default function Enquiry() {
                 <Field label="Event date" id="date" error={errors.date}><input type="date" min={today} {...p('date')} /></Field>
                 <Field label="Event location" id="location" error={errors.location}><input type="text" placeholder="Area or city" {...p('location')} /></Field>
               </div>
+              {status === 'failed' && (
+  <p className="enq-field__err" role="alert">
+    Unable to submit your enquiry. Please try again.
+  </p>
+)}
               <button className="enq__btn enq__btn--submit" type="submit" disabled={status === 'sending'}>
                 {status === 'sending' ? 'Sending…' : <>Get my free quote <Send size={18} /></>}
               </button>

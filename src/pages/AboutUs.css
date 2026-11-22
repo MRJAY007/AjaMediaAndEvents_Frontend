@@ -1,0 +1,148 @@
+/* About Us page. Uses the colour and font variables from index.css. */
+.about-page { background: var(--cream); overflow-x: clip; }
+.about-page section { scroll-margin-top: var(--nav-h); }
+
+/* ---------- Shared ---------- */
+.about-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-height: 48px; padding: .85rem 1.8rem; border-radius: 999px; border: 1px solid var(--brown);
+  font: 500 .95rem var(--font-body); text-decoration: none; cursor: pointer;
+  transition: transform .3s, background .3s, color .3s, border-color .3s;
+}
+.about-btn:hover { transform: translateY(-3px); }
+.about-btn:focus-visible, .about-service:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.about-btn--solid { background: var(--brown); color: var(--cream); }
+.about-btn--solid:hover { background: var(--gold); border-color: var(--gold); color: var(--brown); }
+.about-btn--ghost { background: transparent; color: var(--brown); }
+.about-btn--ghost:hover { background: var(--brown); color: var(--cream); }
+.about-btn--gold { background: var(--gold); border-color: var(--gold); color: var(--brown); }
+.about-btn--gold:hover { background: #e3c460; border-color: #e3c460; }
+.about-btn--light { background: transparent; border-color: rgba(250,243,232,.7); color: var(--cream); }
+.about-btn--light:hover { background: var(--cream); color: var(--brown); }
+
+.about-head { text-align: center; }
+.about-head h2 { margin: 0; font: 700 clamp(1.9rem, 4vw, 3rem)/1.15 var(--font-head); }
+.about-head h2 em, .about-band h2 em, .about-cta h2 em, .about-hero h1 em { color: var(--gold); font-style: italic; }
+.about-orn {
+  display: flex; align-items: center; justify-content: center; gap: 1.1rem; margin: 1.1rem 0 0;
+  background: radial-gradient(circle, var(--gold) 0 3px, transparent 3.5px) center / 8px 8px no-repeat;
+}
+.about-orn::before, .about-orn::after { content: ''; width: 64px; height: 1px; }
+.about-orn::before { background: linear-gradient(90deg, transparent, var(--gold)); }
+.about-orn::after { background: linear-gradient(270deg, transparent, var(--gold)); }
+.about-section { padding: 5.5rem 6vw; }
+.about-section--tint { background: linear-gradient(var(--cream), var(--beige)); }
+
+/* Photo frame with a camera icon until the photo is added */
+.photo-slot {
+  position: relative; overflow: hidden; display: grid; place-items: center;
+  background: linear-gradient(160deg, var(--tan), var(--brown)); color: rgba(250,243,232,.55);
+}
+.photo-slot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- Story ---------- */
+.about-hero {
+  margin-top: var(--nav-h); padding: 4rem 6vw 5.5rem;
+  display: grid; grid-template-columns: 1.05fr 1fr; gap: 4rem; align-items: center;
+  background: radial-gradient(circle at 92% 8%, rgba(212,175,55,.2), transparent 45%), var(--cream);
+}
+.about-hero__copy { display: flex; flex-direction: column; gap: 1.2rem; }
+.about-hero__copy > * { margin: 0; animation: about-rise .8s cubic-bezier(.2,.7,.2,1) both; }
+.about-hero__copy > :nth-child(2) { animation-delay: .1s; }
+.about-hero__copy > :nth-child(3) { animation-delay: .2s; }
+.about-hero__copy > :nth-child(4) { animation-delay: .3s; }
+.about-hero__copy > :nth-child(5) { animation-delay: .4s; }
+@keyframes about-rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+.about-tag { display: flex; align-items: center; gap: .8rem; font-size: .8rem; font-weight: 500; letter-spacing: .16em; color: var(--tan); }
+.about-tag::before { content: ''; width: 36px; height: 1px; background: var(--gold); }
+.about-hero h1 { font: 700 clamp(2.3rem, 4.6vw, 4.1rem)/1.08 var(--font-head); letter-spacing: -.01em; }
+.about-hero__text { max-width: 52ch; line-height: 1.8; color: rgba(74,52,38,.86); }
+.about-hero__cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+/* Office photo with a gold offset frame and a round team photo on top */
+.about-collage { position: relative; justify-self: center; width: min(100%, 470px); padding-bottom: 12%; }
+.about-collage::before {
+  content: ''; position: absolute; top: 20px; left: 20px; width: 84%; aspect-ratio: 4 / 5;
+  border: 1px solid var(--gold); border-radius: 20px;
+}
+.about-collage__main { position: relative; width: 84%; aspect-ratio: 4 / 5; border-radius: 20px; box-shadow: 0 24px 50px rgba(74,52,38,.25); }
+.about-collage__small {
+  position: absolute; right: 0; bottom: 0; width: 42%; aspect-ratio: 1; border-radius: 50%;
+  border: 6px solid var(--cream); box-shadow: 0 14px 30px rgba(74,52,38,.25);
+}
+
+/* ---------- Values band ---------- */
+.about-band { padding: 5rem 6vw; text-align: center; color: var(--cream); background: var(--brown); }
+.about-band h2 { margin: 0 auto; max-width: 20ch; font: 700 clamp(1.9rem, 4vw, 3rem)/1.15 var(--font-head); }
+.about-band__grid { max-width: 1100px; margin: 3rem auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 2.5rem; }
+.about-band__item { padding-top: 1.4rem; border-top: 1px solid rgba(212,175,55,.6); text-align: left; }
+.about-band__item h3 { margin: 0; font: 700 1.3rem/1.2 var(--font-head); color: var(--gold); }
+.about-band__item p { margin: .6rem 0 0; line-height: 1.7; font-size: .95rem; color: rgba(250,243,232,.86); }
+
+/* ---------- Services ---------- */
+.about-services { max-width: 1200px; margin: 3rem auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 1.6rem; }
+.about-service {
+  display: flex; flex-direction: column; padding: 2rem 1.6rem; border-radius: 20px; text-decoration: none; color: var(--brown);
+  background: #fffbf3; border: 1px solid rgba(200,168,136,.55); box-shadow: 0 10px 28px rgba(74,52,38,.08);
+  transition: transform .4s cubic-bezier(.2,.7,.2,1), box-shadow .4s, border-color .4s;
+}
+.about-service__icon { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--beige); color: var(--brown); transition: background .3s, color .3s; }
+.about-service h3 { margin: 1.2rem 0 0; font: 700 1.3rem/1.2 var(--font-head); }
+.about-service p { margin: .6rem 0 1.4rem; line-height: 1.65; font-size: .92rem; color: rgba(74,52,38,.82); }
+.about-service__more { margin-top: auto; display: inline-flex; align-items: center; gap: .3rem; font-weight: 500; font-size: .9rem; color: var(--tan); }
+@media (hover: hover) {
+  .about-service:hover { transform: translateY(-8px); border-color: var(--gold); box-shadow: 0 24px 44px rgba(74,52,38,.18); }
+  .about-service:hover .about-service__icon { background: var(--gold); color: var(--brown); }
+}
+
+/* ---------- Steps ---------- */
+.about-steps { max-width: 1200px; margin: 3rem auto 0; padding: 0; list-style: none; counter-reset: step; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 2rem; }
+.about-steps li { counter-increment: step; position: relative; padding-top: 3.4rem; border-top: 1px solid var(--gold); }
+.about-steps li::before {
+  content: counter(step); position: absolute; top: -22px; left: 0; width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--gold); color: var(--brown); font: 700 1.2rem var(--font-head);
+}
+.about-steps h3 { margin: 0; font: 700 1.25rem/1.2 var(--font-head); }
+.about-steps p { margin: .6rem 0 0; line-height: 1.7; font-size: .93rem; color: rgba(74,52,38,.85); }
+
+/* ---------- Gallery ---------- */
+.about-gallery { max-width: 1200px; margin: 3rem auto 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
+.about-gallery figure { margin: 0; }
+.about-gallery .photo-slot { aspect-ratio: 3 / 4; border-radius: 18px; }
+.about-gallery img { transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+.about-gallery figure:hover img { transform: scale(1.07); }
+.about-gallery figcaption { margin-top: .8rem; text-align: center; font: 700 1.05rem var(--font-head); }
+
+/* ---------- CTA ---------- */
+.about-cta { padding: 1rem 6vw 6rem; }
+.about-cta__panel {
+  max-width: 980px; margin: 0 auto; padding: 4.5rem 2rem; text-align: center; color: var(--cream);
+  border-radius: 32px; border: 1px solid rgba(212,175,55,.4);
+  background: radial-gradient(circle at 85% 0%, rgba(212,175,55,.3), transparent 50%), linear-gradient(145deg, #5d4332, var(--brown));
+  box-shadow: 0 30px 60px rgba(74,52,38,.3);
+}
+.about-cta h2 { margin: 0 auto; max-width: 20ch; font: 700 clamp(1.9rem, 4.2vw, 3.1rem)/1.15 var(--font-head); }
+.about-cta p { margin: 1.1rem auto 0; max-width: 46ch; line-height: 1.7; color: rgba(250,243,232,.88); }
+.about-cta__actions { margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+.about-cta__info { margin: 2rem 0 0; padding: 0; list-style: none; display: flex; gap: .6rem 2rem; flex-wrap: wrap; justify-content: center; font-size: .92rem; }
+.about-cta__info li { display: flex; align-items: center; gap: .5rem; }
+.about-cta__info a { color: var(--cream); text-decoration: none; }
+.about-cta__info a:hover { color: var(--gold); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .about-hero { grid-template-columns: 1fr; gap: 3rem; padding-top: 2.5rem; }
+  .about-collage { width: min(86%, 400px); }
+  .about-gallery { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .about-section, .about-band { padding: 3.8rem 5vw; }
+  .about-hero__cta .about-btn, .about-cta__actions .about-btn { flex: 1 1 100%; }
+  .about-cta__panel { padding: 3.2rem 1.4rem; border-radius: 24px; }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .about-hero__copy > * { animation: none !important; }
+  .about-btn, .about-service, .about-service__icon, .about-gallery img { transition: none !important; }
+}

@@ -1,13 +1,113 @@
-/* 3D balloon canvas: fills its parent (.hero__canvas) */
-.balloons{
-  width:100%!important;
-  height:100%!important;
-  display:block;
-  touch-action:pan-y;            /* keep page scrolling on touch screens */
-  animation:balloons-in 1.4s ease-out both;
+/* ---------- HERO WRAPPER ----------
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;   /* left = text+balloons, right = slider */
+  min-height: 100vh;
+  background: #FAF3E8;                   /* cream background from your screenshot */
+  overflow: hidden;
 }
-.balloons canvas{outline:none}
-@keyframes balloons-in{
-  from{opacity:0;transform:translateY(40px) scale(.94)}
-  to{opacity:1;transform:none}
+
+/* ---------- LEFT SIDE (text + balloons) ---------- */
+.hero__left {
+  position: relative;
+  padding: 120px 40px 60px 80px;         /* top padding pushes text down, away from balloons */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  z-index: 2;
 }
+
+//* 1. Push the balloons further into the top-left corner */
+.hero__canvas {
+  position: absolute;
+  top: -80px;      /* Pushes it higher */
+  left: -80px;     /* Pushes it further left */
+  width: 55%;
+  height: 65%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Keep your existing .balloons animation rules */
+.balloons {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+  touch-action: pan-y;
+  animation: balloons-in 1.4s ease-out both;
+}
+.balloons canvas { outline: none }
+@keyframes balloons-in {
+  from { opacity: 0; transform: translateY(40px) scale(.94) }
+  to   { opacity: 1; transform: none }
+}
+
+/* 2. Center the text vertically and push it to the right slightly */
+.hero__content {
+  position: relative;
+  z-index: 3;
+  max-width: 560px;
+  margin-top: 50px;    /* Adjust this if needed to move text down */
+  margin-left: 10%;    /* Pushes text away from the far left edge */
+  
+  /* These 3 lines perfectly center the text vertically in the screen */
+  display: flex;
+  flex-direction: column;
+  justify-content: center; 
+  min-height: 80vh; 
+}
+
+.hero__eyebrow {
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #B08968;
+  margin-bottom: 18px;
+}
+.hero__eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  background: #C9A24B;
+  vertical-align: middle;
+  margin-right: 10px;
+}
+
+.hero__title {
+  font-family: "Playfair Display", serif;  /* match your existing serif */
+  font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+  line-height: 1.1;
+  color: #3A2A1E;
+  margin-bottom: 20px;
+}
+
+.hero__title em {
+  font-style: italic;
+  color: #C9A24B;
+  display: block;
+}
+
+.hero__desc {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #6B5644;
+  max-width: 440px;
+  margin-bottom: 32px;
+}
+
+/* ---------- RIGHT SIDE (SQUARE slider) ---------- */
+.hero__right {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0 !important;           /* <-- REMOVES THE CURVE */
+  background: linear-gradient(180deg, #B08968 0%, #4A3426 100%);
+  z-index: 1;
+  /* If the curve was coming from ::before or a wrapper, also zero out these: */
+}
+.hero__right::before,
+.hero__right::after {
+  border-radius: 0 !important;
+  display: none !important;
+} */

@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import './Imagegallery.css'
 
 const slides = [
-  { src: '/images/manager.jpg', label: 'Meet our manager' },
+  { src: '/images/manager.jpg', label: 'Meet our Director of Events' },
   { src: '/images/premises.jpg', label: 'Our premises' },
   { src: '/images/event-1.jpg', label: 'Wedding decor' },
   { src: '/images/event-2.jpg', label: 'Kitty party' },
@@ -20,7 +20,7 @@ export default function ImageGallery() {
   }, [paused])
 
   return (
-    <div className="gallery" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
+    <div className="image_gallery" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
       role="region" aria-roledescription="carousel" aria-label="AJA photos">
       {slides.map((s, n) => (
         <figure key={s.src} className={`gallery__slide ${n === i ? 'is-active' : ''}`} aria-hidden={n !== i}>
@@ -35,4 +35,4 @@ export default function ImageGallery() {
       </div>
     </div>
   )
-}
+} 
