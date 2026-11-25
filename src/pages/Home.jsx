@@ -1,9 +1,8 @@
-import React from 'react';
 
+import React from 'react';
 
 import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
-import Imagegallery from "../components/Imagegallery";
 import Occasions from "../components/Occasions/Occasions";
 import Testimonials from "../components/Testimonials/Testimonials";
 import Offerings from "../components/Offerings/Offerings";
@@ -17,7 +16,6 @@ function Home() {
         <div>
             <Navbar />
             <Hero />
-            <Imagegallery />
             <Occasions/>
             <Testimonials/>
             <Offerings/>

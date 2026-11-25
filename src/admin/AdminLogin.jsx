@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import {  Navigate, useNavigate } from 'react-router-dom'
-import { } from 'lucide-react'
+
 import { isLoggedIn, login } from './adminApi'
 
 export default function AdminLogin() {

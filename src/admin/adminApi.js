@@ -18,7 +18,6 @@ export const galleryCategories = [
   { id: 'other', label: 'Other Events' },
 ]
 
-export const enquiryStatuses = ['New', 'Contacted', 'Completed']
 
 export const categoryLabel = id =>
   galleryCategories.find(c => c.id === id)?.label ?? 'Other Events'
@@ -73,11 +72,6 @@ let gallery = [
   { id: 8, title: 'Live food counters', description: 'Dosa and chaat counters at a wedding reception.', category: 'food', src: '/images/gallery/food-01.jpg', createdAt: daysAgo(24) },
 ]
 
-let customers = [
-  { id: 1, name: 'Priya Sharma', status: 'New' },
-  { id: 2, name: 'Rahul Verma', status: 'New' },
-  { id: 3, name: 'Ananya Reddy', status: 'Contacted' },
-]
 
 let activity = [
   { id: 1, text: 'New enquiry received from Priya Sharma', time: daysAgo(0) },
@@ -178,11 +172,12 @@ export async function login(email, password) {
   return adminProfile
 }
 
+
 export async function logout() {
   try {
-    const csrfToken = await getCsrfToken()
+    const csrfToken = await getCsrfToken();
 
-    await fetch(
+    const response = await fetch(
       `${API_BASE_URL}/api/admin/logout`,
       {
         method: 'POST',
@@ -191,15 +186,21 @@ export async function logout() {
           'X-XSRF-TOKEN': csrfToken
         }
       }
-    )
+    );
+
+    if (!response.ok) {
+      throw new Error('Unable to logout from server');
+    }
+
   } finally {
-    sessionStorage.removeItem(AUTH_KEY)
+    sessionStorage.removeItem(AUTH_KEY);
   }
 }
 
 // ---------------------------------------------------------------------------
 // DASHBOARD STATISTICS — STILL DEMO DATA
 // ---------------------------------------------------------------------------
+
 
 export function getStats() {
   const traffic = trafficVisits.map((visits, i) => ({
@@ -218,17 +219,13 @@ export function getStats() {
     visitorsThisWeek: trafficVisits
       .slice(-7)
       .reduce((sum, v) => sum + v, 0),
-    enquiries: customers.length,
-    newEnquiries: customers.filter(
-      c => c.status === 'New'
-    ).length,
+    enquiries: 0,
     galleryImages: gallery.length,
     traffic,
-    recentEnquiries: customers.slice(0, 5),
+    recentEnquiries: [],
     activity: activity.slice(0, 6),
   })
 }
-
 
 export async function getTrafficStats() {
   const response = await fetch(
@@ -382,28 +379,7 @@ export async function deleteGalleryImage(id) {
   return true
 }
 
-// ---------------------------------------------------------------------------
-// CUSTOMERS / ENQUIRIES — REAL POSTGRESQL DATA
-// GET /api/admin/enquiries
-// ---------------------------------------------------------------------------
 
-const mapEnquiryStatus = status => {
-  const normalized = String(status || '').toUpperCase()
-
-  if (normalized === 'PENDING' || normalized === 'NEW') {
-    return 'New'
-  }
-
-  if (normalized === 'CONTACTED') {
-    return 'Contacted'
-  }
-
-  if (normalized === 'COMPLETED') {
-    return 'Completed'
-  }
-
-  return status || 'New'
-}
 
 export async function getCustomers() {
   const response = await fetch(
@@ -434,14 +410,9 @@ export async function getCustomers() {
     guests: enquiry.guests,
     eventDate: enquiry.date,
     location: enquiry.location,
-    enquiryDate: enquiry.createdAt,
-    status: mapEnquiryStatus(enquiry.status)
+    enquiryDate: enquiry.createdAt
   }))
 }
 
-// Status update will be connected when the backend update endpoint is ready.
-export async function updateCustomerStatus(id, status) {
-  throw new Error('Enquiry status update API is not connected yet')
-}
 
 

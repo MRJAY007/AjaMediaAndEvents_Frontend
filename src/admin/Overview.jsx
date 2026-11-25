@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Users, MessageSquare, Images, Info } from 'lucide-react'
 import { getStats, getTrafficStats, formatDate, timeAgo } from './adminApi'
-import { PageHeader, StatusBadge } from './AdminComponents'
+import { PageHeader } from './AdminComponents'
 
 function StatCard({ icon: Icon, label, value, hint }) {
   return (
@@ -78,7 +78,7 @@ export default function Overview() {
           icon={MessageSquare}
           label="Customer enquiries"
           value={stats.enquiries}
-          hint={`${stats.newEnquiries} new`}
+          hint="Enquiries received through website"
         />
 
         <StatCard
@@ -155,7 +155,6 @@ export default function Overview() {
                 <th>Event</th>
                 <th>Event date</th>
                 <th>Enquired</th>
-                <th>Status</th>
               </tr>
             </thead>
 
@@ -171,9 +170,6 @@ export default function Overview() {
                   </td>
                   <td data-label="Enquired">
                     {timeAgo(c.enquiryDate)}
-                  </td>
-                  <td data-label="Status">
-                    <StatusBadge status={c.status} />
                   </td>
                 </tr>
               ))}

@@ -3,18 +3,14 @@ import { useEffect, useMemo, useState } from 'react'
 import { Search, Eye, Phone } from 'lucide-react'
 
 import {
-  enquiryStatuses,
   formatDate,
   getCustomers
 } from './adminApi'
 
 import {
   Modal,
-  PageHeader,
-  StatusBadge
+  PageHeader
 } from './AdminComponents'
-
-const statusTabs = ['All', ...enquiryStatuses]
 
 export default function Customers() {
   const [customers, setCustomers] = useState([])
@@ -22,7 +18,6 @@ export default function Customers() {
   const [error, setError] = useState('')
 
   const [query, setQuery] = useState('')
-  const [status, setStatus] = useState('All')
   const [eventType, setEventType] = useState('all')
   const [selectedId, setSelectedId] = useState(null)
 
@@ -62,26 +57,11 @@ export default function Customers() {
     [customers]
   )
 
-  // Count enquiries by status
-  const counts = useMemo(
-    () => ({
-      All: customers.length,
-      ...Object.fromEntries(
-        enquiryStatuses.map(s => [
-          s,
-          customers.filter(c => c.status === s).length
-        ])
-      )
-    }),
-    [customers]
-  )
-
   // Search and filter customers
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase()
 
     return customers.filter(c =>
-      (status === 'All' || c.status === status) &&
       (eventType === 'all' || c.eventType === eventType) &&
       (
         !q ||
@@ -90,7 +70,7 @@ export default function Customers() {
           .includes(q)
       )
     )
-  }, [customers, query, status, eventType])
+  }, [customers, query, eventType])
 
   const selected =
     customers.find(c => c.id === selectedId) || null
@@ -103,24 +83,6 @@ export default function Customers() {
       />
 
       <div className="adm-toolbar">
-        <div
-          className="adm-tabs"
-          role="group"
-          aria-label="Filter by status"
-        >
-          {statusTabs.map(s => (
-            <button
-              key={s}
-              type="button"
-              className="adm-tab"
-              aria-pressed={s === status}
-              onClick={() => setStatus(s)}
-            >
-              {s} <span>{counts[s]}</span>
-            </button>
-          ))}
-        </div>
-
         <div className="adm-toolbar__row">
           <div className="adm-search">
             <Search size={18} aria-hidden="true" />
@@ -177,7 +139,6 @@ export default function Customers() {
                   <th>Guests</th>
                   <th>Event date</th>
                   <th>Enquired</th>
-                  <th>Status</th>
                   <th>Actions</th>
                 </tr>
               </thead>
@@ -207,10 +168,6 @@ export default function Customers() {
 
                     <td data-label="Enquired">
                       {formatDate(c.enquiryDate)}
-                    </td>
-
-                    <td data-label="Status">
-                      <StatusBadge status={c.status} />
                     </td>
 
                     <td data-label="Actions">
@@ -272,13 +229,6 @@ export default function Customers() {
               <div>
                 <dt>Enquiry date</dt>
                 <dd>{formatDate(selected.enquiryDate)}</dd>
-              </div>
-
-              <div>
-                <dt>Status</dt>
-                <dd>
-                  <StatusBadge status={selected.status} />
-                </dd>
               </div>
             </dl>
 
