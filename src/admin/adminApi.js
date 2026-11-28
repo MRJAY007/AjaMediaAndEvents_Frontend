@@ -105,7 +105,7 @@ const respond = value =>
 // AUTHENTICATION — REAL BACKEND
 // ---------------------------------------------------------------------------
 
-const API_BASE_URL = 'http://localhost:8080'
+const API_BASE_URL = process.env.REACT_APP_API_URL
 const AUTH_KEY = 'aja-admin-session'
 
 export const adminProfile = {
